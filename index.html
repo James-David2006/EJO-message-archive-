@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJO Messages Platform | Apostolic Streaming Ecosystem</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=192">
+    <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-startup-image" href="icon-512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        @layer base {
+            body {
+                font-family: 'Montserrat', sans-serif;
+                background-color: #fcfcfc;
+                color: #1e293b;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .font-cinematic {
+                font-family: 'Barlow Condensed', sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+            .font-revival {
+                font-family: 'Barlow Condensed', sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 0.25em;
+                font-weight: 900;
+                font-style: italic;
+            }
+        }
+
+        /* Hide scrollbars completely across targets while retaining swipe performance */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* =========================================
+   GOOGLE FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;900&family=Montserrat:wght@400;500;700&display=swap');
+
+/* =========================================
+   PRELOADER
+========================================= */
+
+#preloader{
+position:fixed;
+inset:0;
+
+width:100%;
+height:100vh;
+
+background:
+radial-gradient(circle at top,#1e293b,#020617);
+
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+
+overflow:hidden;
+
+z-index:999999;
+
+transition:
+opacity 1s ease,
+visibility 1s ease;
+}
+
+/* HIDE */
+
+#preloader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+/* =========================================
+   PLANE
+========================================= */
+
+.plane{
+position:absolute;
+
+bottom:-220px;
+
+width:clamp(180px,22vw,340px);
+
+object-fit:contain;
+
+filter:
+drop-shadow(0 0 25px rgba(255,255,255,0.2))
+drop-shadow(0 0 45px rgba(220,38,38,0.4));
+
+animation:
+planeFly 2s cubic-bezier(.65,.05,.36,1)
+forwards;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.loader-content{
+position:relative;
+
+text-align:center;
+
+padding-inline:20px;
+
+opacity:0;
+
+transform:
+translateY(-140px)
+scale(0.85);
+
+animation:
+titleDrop 0.2s cubic-bezier(.22,1,.36,1)
+forwards;
+
+animation-delay:0.5s;
+}
+
+.loader-content h1{
+font-family:'Barlow Condensed',sans-serif;
+
+font-size:clamp(2.5rem,8vw,7rem);
+
+font-weight:900;
+
+line-height:0.9;
+
+text-transform:uppercase;
+
+letter-spacing:1px;
+
+color:#ffffff;
+
+text-shadow:
+0 0 15px rgba(255,255,255,0.15),
+0 0 45px rgba(220,38,38,0.2);
+
+animation:
+titleGlow 1s ease infinite alternate;
+}
+
+.loader-content h1 span{
+display:block;
+color:#dc2626;
+}
+
+.loader-content p{
+margin-top:18px;
+
+font-family:'Montserrat',sans-serif;
+
+font-size:clamp(0.75rem,2vw,1rem);
+
+letter-spacing:0.35em;
+
+text-transform:uppercase;
+
+color:rgba(255,255,255,0.7);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes planeFly{
+
+0%{
+transform:
+translateY(0)
+translateX(0)
+scale(0.8)
+rotate(-18deg);
+
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:
+translateY(-130vh)
+translateX(140px)
+scale(1.15)
+rotate(8deg);
+
+opacity:0;
+}
+}
+
+@keyframes titleDrop{
+
+0%{
+opacity:0;
+
+transform:
+translateY(-180px)
+scale(0.7);
+
+filter:blur(18px);
+}
+
+100%{
+opacity:1;
+
+transform:
+translateY(0)
+scale(1);
+
+filter:blur(0);
+}
+}
+
+@keyframes titleGlow{
+
+0%{
+text-shadow:
+0 0 10px rgba(255,255,255,0.1);
+}
+
+100%{
+text-shadow:
+0 0 30px rgba(255,255,255,0.3),
+0 0 60px rgba(220,38,38,0.25);
+}
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:480px){
+
+.loader-content h1{
+line-height:0.95;
+}
+
+.loader-content p{
+letter-spacing:0.18em;
+}
+}
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-red-600 selection:text-white pb-12">
+    
+    <!-- =========================================
+     ULTRA PRELOADER
+========================================= -->
+
+<div id="preloader">
+
+    <!-- AIRPLANE -->
+    <img
+        src="plane.png"
+        alt="Plane"
+        class="plane"
+    >
+
+    <!-- TITLE -->
+    <div class="loader-content">
+
+        <h1>
+            Evangelist Joshua Oguche's
+            <span>MESSAGES</span>
+        </h1>
+
+        <p>
+            Encountering Jesus Through Sound
+        </p>
+
+    </div>
+
+</div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 px-4 lg:px-8 py-3.5 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateToPage('home')">
+            <img src="logo.png" 
+                 alt="EJO Logo" 
+                 class="w-10 h-10 object-contain rounded-md shadow-sm border border-slate-200">
+            <div>
+                <span class="font-cinematic text-xl font-black tracking-wider text-blue-900 block leading-none">Face to face</span>
+                <span class="text-[9px] text-red-600 font-bold uppercase tracking-[0.2em] block">Encounter with Jesus</span>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center space-x-8 font-cinematic text-sm tracking-widest text-slate-500">
+            <button onclick="navigateToPage('home')" class="text-blue-900 font-bold hover:text-red-600 transition cursor-pointer">Home</button>
+            <button onclick="navigateToPage('home'); setTimeout(() => document.getElementById('featured').scrollIntoView({behavior:'smooth'}), 100)" class="hover:text-red-600 transition cursor-pointer">Featured</button>
+            <button onclick="navigateToPage('home'); setTimeout(() => document.getElementById('grid').scrollIntoView({behavior:'smooth'}), 100)" class="hover:text-red-600 transition cursor-pointer">Recent</button>
+        </div>
+        <div class="flex items-center space-x-3">
+            <button id="pwa-install-prompt-btn" class="hidden font-cinematic bg-slate-900 hover:bg-black text-white text-xs font-bold uppercase tracking-wider px-3 py-2 rounded transition">INSTALL APP</button>
+            <button onclick="navigateToPage('archive')" class="font-cinematic bg-blue-900 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-4 py-2.5 rounded shadow-sm transition duration-300 cursor-pointer">
+                Browse Library
+            </button>
+        </div>
+    </nav>
+
+    <div id="page-home" class="page-view node-active">
+        
+        <section id="hero" class="relative h-[75vh] lg:h-[85vh] w-full overflow-hidden bg-slate-950 mt-[65px]">
+            <div id="hero-slider-anchor" class="w-full h-full relative">
+                <div class="absolute inset-0 z-20 flex flex-col justify-end px-4 sm:px-8 lg:px-16 pb-16 lg:pb-24 max-w-4xl">
+                    <span class="font-revival text-red-500 text-xs sm:text-sm mb-2 tracking-[0.3em]">STREAM PLATFORM STATUS</span>
+                    <h1 class="font-cinematic text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-none mb-3">SYNCHRONIZING<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">LIVE AUDIO RECON</span></h1>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-xl font-light mb-5">Connecting safely to your Firebase cloud storage document collection channels nodes parameters setup infrastructure...</p>
+                </div>
+            </div>
+
+            <div class="absolute bottom-16 right-4 sm:right-8 lg:right-16 z-30 flex space-x-2">
+                <button id="hero-prev-trigger" class="w-10 h-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer">
+                    &#8592;
+                </button>
+                <button id="hero-next-trigger" class="w-10 h-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer">
+                    &#8594;
+                </button>
+            </div>
+        </section>
+
+        <main class="space-y-12 lg:space-y-20 pb-24 pt-10">
+
+            <section id="featured" class="px-4 sm:px-8 lg:px-16">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="text-[10px] text-red-600 font-bold uppercase tracking-[0.25em] block mb-0.5">GCM Youth Ministry</span>
+                        <h2 class="font-cinematic text-2xl sm:text-3xl font-extrabold tracking-wide text-blue-900">GET ENLIGHTENED</h2>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="scrollSlider('featured-track', -296)" class="p-2 border border-slate-200 bg-white shadow-sm text-slate-600 hover:bg-blue-900 hover:text-white rounded transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button onclick="scrollSlider('featured-track', 296)" class="p-2 border border-slate-200 bg-white shadow-sm text-slate-600 hover:bg-blue-900 hover:text-white rounded transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="featured-track" class="flex space-x-4 overflow-x-auto no-scrollbar scroll-smooth pb-2 snap-x snap-mandatory">
+                    <p class="text-xs font-mono text-slate-400 italic py-4">Waiting for featured server uploads stream...</p>
+                </div>
+            </section>
+
+            <section id="grid" class="px-4 sm:px-8 lg:px-16">
+                <div class="mb-5">
+                    <span class="text-[10px] text-red-600 font-bold uppercase tracking-[0.25em] block mb-0.5">Powerful messages</span>
+                    <h2 class="font-cinematic text-2xl sm:text-3xl font-extrabold tracking-wide text-blue-900"> EVANGELIST JOSHUA OGUCHE'S MESSAGES</h2>
+                </div>
+
+                <div id="vertical-home-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <p class="text-xs font-mono text-slate-400 italic col-span-full">Awaiting database entries synchronization feeds...</p>
+                </div>
+
+                <div class="flex justify-center mt-10">
+                    <button onclick="navigateToPage('archive')" class="font-cinematic flex items-center space-x-2 bg-blue-900 hover:bg-red-600 text-white font-bold tracking-widest text-xs px-8 py-3.5 rounded shadow-md transition duration-300 transform active:scale-95 cursor-pointer">
+                        <span>SEE MORE MESSAGES</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <div id="page-archive" class="page-view hidden mt-[75px]">
+        <section class="px-4 sm:px-8 lg:px-16 py-8">
+            
+            <div class="mb-6">
+                <button onclick="navigateToPage('home')" class="font-cinematic inline-flex items-center space-x-2 text-xs font-bold text-slate-500 hover:text-red-600 transition bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-full cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    <span>BACK TO HOME</span>
+                </button>
+            </div>
+
+            <div class="bg-white border border-slate-100 rounded-xl p-4 sm:p-8 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-[10px] text-red-600 font-bold uppercase tracking-[0.25em] block mb-0.5">CENTRAL REPOSITORY</span>
+                        <h2 class="font-cinematic text-2xl sm:text-3xl font-extrabold tracking-wide text-blue-900">COMPLETE SERMON ARCHIVE</h2>
+                    </div>
+                    <div class="relative max-w-md w-full">
+                        <input type="text" id="archive-search" placeholder="Search title, tags or preachers..." class="w-full bg-slate-50 border border-slate-200 rounded px-4 py-2.5 pl-10 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-900 transition shadow-inner">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                </div>
+
+                <div id="category-filter-bar" class="flex items-center space-x-2 overflow-x-auto no-scrollbar pb-3 border-b border-slate-100">
+                    <button data-cat="ALL" class="cat-btn font-cinematic bg-blue-900 text-white text-xs font-bold tracking-widest px-4 py-2 rounded transition whitespace-nowrap">ALL CHANNELS</button>
+                    <button data-cat="MANTLES" class="cat-btn font-cinematic bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold tracking-widest px-4 py-2 rounded transition whitespace-nowrap">MANTLES & COVENANTS</button>
+                    <button data-cat="WARFARE" class="cat-btn font-cinematic bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold tracking-widest px-4 py-2 rounded transition whitespace-nowrap">WARFARE</button>
+                    <button data-cat="INTIMACY" class="cat-btn font-cinematic bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold tracking-widest px-4 py-2 rounded transition whitespace-nowrap">INTIMACY</button>
+                    <button data-cat="INTIMACY" class="cat-btn font-cinematic bg-slate-50 hover:bg-slate-100 text-slate-600 text-xs font-bold tracking-widest px-4 py-2 rounded transition whitespace-nowrap">OTHERS</button>
+                </div>
+
+                <div id="archive-render-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                    <p class="text-xs font-mono text-slate-400 italic">Waiting for master collection repository fetch payload...</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="bg-blue-950 border-t border-blue-900 text-slate-400 py-12 px-4 sm:px-8 lg:px-16 pb-28 md:pb-16">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-cinematic text-lg font-black tracking-widest text-white block">EJO MESSAGES</span>
+                <p class="text-xs text-blue-200/60 mt-1">&copy; 2026 EJO Media Infrastructure. All Rights Reserved.</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a id="platform-fb-url" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-blue-900/40 border border-blue-800 text-white hover:bg-red-600 hover:border-red-600 transition duration-300">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M9 8H7v3h2v9h3v-9h3l.5-3H12V6c0-.88.39-1 1-1h2V2h-3c-2.4 0-4 1.24-4 3.5V8z"/>
+                    </svg>
+                </a>
+                <a id="platform-yt-url" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-full bg-blue-900/40 border border-blue-800 text-white hover:bg-red-600 hover:border-red-600 transition duration-300">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="persistent-player" class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-xl border-t border-slate-200 px-4 py-3.5 transform translate-y-full transition-transform duration-300 flex flex-col md:flex-row items-center justify-between gap-3 shadow-lg">
+        <audio id="global-audio-element"></audio>
+        
+        <div class="flex items-center space-x-3 w-full md:w-1/4">
+            <div class="w-9 h-9 bg-slate-50 border border-slate-100 rounded flex items-center justify-center text-blue-900 flex-shrink-0">
+                <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </div>
+            <div class="overflow-hidden">
+                <h5 id="player-title" class="font-cinematic text-sm font-bold text-blue-900 truncate leading-none mb-1">No Message Loaded</h5>
+                <p id="player-preacher" class="text-[11px] text-slate-500 truncate">Select an apostolic stream</p>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center w-full md:w-2/4 gap-1">
+            <div class="flex items-center space-x-6">
+                <button id="player-rewind-btn" class="text-slate-400 hover:text-blue-900 transition text-xs font-mono cursor-pointer">-10s</button>
+                <button id="player-play-btn" class="w-9 h-9 rounded-full bg-blue-900 text-white flex items-center justify-center hover:bg-red-600 transition transform active:scale-95 shadow-sm cursor-pointer">
+                    <svg class="w-3.5 h-3.5 fill-current ml-0.5" id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="w-3.5 h-3.5 fill-current hidden" id="pause-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <button id="player-forward-btn" class="text-slate-400 hover:text-blue-900 transition text-xs font-mono cursor-pointer">+30s</button>
+            </div>
+
+            <div class="w-full flex items-center space-x-2 text-[10px] font-mono text-slate-400">
+                <span id="player-time-current">0:00</span>
+                <div class="relative w-full h-1 bg-slate-100 rounded cursor-pointer" id="progress-bar-container">
+                    <div id="player-progress-bar" class="absolute top-0 left-0 h-full bg-blue-900 rounded w-0"></div>
+                </div>
+                <span id="player-time-total">0:00</span>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center justify-end space-x-4 w-full md:w-1/4 text-slate-500">
+            <input type="range" id="player-volume-slider" min="0" max="1" step="0.1" value="0.8" class="w-16 h-1 bg-slate-200 accent-blue-900 rounded">
+            <button id="player-close-trigger" class="text-slate-400 hover:text-red-600 text-[10px] uppercase font-mono tracking-widest cursor-pointer">Hide</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Verified Configurations matching your platform environment infrastructure parameters setup exactly
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7jlsgiL1xQRZnK8e3Vj7EANL4Gdscqhk",
+            authDomain: "god-s-care-missions.firebaseapp.com",
+            projectId: "god-s-care-missions",
+            storageBucket: "god-s-care-missions.firebasestorage.app",
+            messagingSenderId: "538214184385",
+            appId: "1:538214184385:web:00fcc0d808d4f7d5536b40"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // State Engines Layout Metrics Tracks
+        let cachedMasterMessages = [];
+        let activeCategoryFilter = "ALL";
+        let activeSearchQuery = "";
+        let currentSlideIndex = 0;
+        let heroSlidesData = [];
+        let heroIntervalTimer = null;
+        let autoScrollInterval = null;
+        let scrollDirection = 1;
+
+        // Persistent HTML DOM Selection Variables
+        const audioNode = document.getElementById('global-audio-element');
+        const playerContainer = document.getElementById('persistent-player');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const progressBar = document.getElementById('player-progress-bar');
+        const currentTimeText = document.getElementById('player-time-current');
+        const totalTimeText = document.getElementById('player-time-total');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeRealtimeStreams();
+            registerPWARuntimeWorker();
+            bindAudioControlEvents();
+            setupHorizontalControls();
+        });
+
+        // --- PROGRESSIVE WEB APP (PWA) SERVICE WORKER INTEGRATION PIPELINE ---
+        function registerPWARuntimeWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js')
+                    .then(() => console.log("PWA Background Infrastructure Pipeline Live!"))
+                    .catch(err => console.error("Worker Registration Halted: ", err));
+            }
+
+            let deferredPrompt;
+            const installBtn = document.getElementById('pwa-install-prompt-btn');
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installBtn.classList.remove('hidden');
+            });
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') installBtn.classList.add('hidden');
+                    deferredPrompt = null;
+                }
+            });
+        }
+
+        // --- SUB-PAGE TRANSITION ENGINE ROUTER ROUTING SYSTEM ---
+        window.navigateToPage = function(targetPageId) {
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.add('hidden');
+                view.classList.remove('node-active');
+            });
+            
+            const activePage = document.getElementById(`page-${targetPageId}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                activePage.classList.add('node-active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // --- DYNAMIC SLIDER LAYOUT MOTIONS CAROUSEL CONTROLLER DRIVER ---
+        function setupHorizontalControls() {
+            const track = document.getElementById('featured-track');
+            function autoScrollFeatured() {
+                if (!track || track.children.length <= 1) return;
+                const maxScrollLeft = track.scrollWidth - track.clientWidth;
+                if (track.scrollLeft >= maxScrollLeft - 5) {
+                    scrollDirection = -1; 
+                } else if (track.scrollLeft <= 5) {
+                    scrollDirection = 1;  
+                }
+                track.scrollBy({ left: 296 * scrollDirection, behavior: 'smooth' });
+            }
+            autoScrollInterval = setInterval(autoScrollFeatured, 3000);
+
+            window.scrollSlider = function(trackId, amount) {
+                clearInterval(autoScrollInterval); 
+                document.getElementById(trackId).scrollBy({ left: amount, behavior: 'smooth' });
+                autoScrollInterval = setInterval(autoScrollFeatured, 5000);
+            };
+        }
+
+        // --- FIREBASE FIRESTORE LISTENERS REALTIME SYNCHRONIZATION ---
+        function initializeRealtimeStreams() {
+            
+            // Stream 1: Dynamic Cinematic Hero Slides Banners
+            onSnapshot(collection(db, "heroSlides"), (snap) => {
+                heroSlidesData = [];
+                snap.forEach(doc => {
+                    const data = doc.data();
+                    if(data.published !== false) heroSlidesData.push(data);
+                });
+                renderHeroSliderUI();
+            });
+
+            // Stream 2: Featured Horizontal Slider Track
+            onSnapshot(collection(db, "horizontalAudio"), (snap) => {
+                const track = document.getElementById('featured-track');
+                track.innerHTML = '';
+                if(snap.empty) {
+                    track.innerHTML = `<div class="py-6 text-slate-400 text-xs italic font-mono uppercase tracking-widest">No featured items listed.</div>`;
+                    return;
+                }
+                snap.forEach(docSnap => {
+                    const msg = docSnap.data();
+                    const card = document.createElement('div');
+                    card.className = "w-[280px] flex-shrink-0 bg-white border border-slate-100 rounded-lg overflow-hidden snap-start shadow-sm group hover:border-blue-200 transition";
+                    card.innerHTML = `
+                        <div class="relative h-40 w-full bg-slate-100 overflow-hidden">
+                            <img src="${msg.thumbnail}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Cover Image">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <button class="play-trigger-btn absolute bottom-3 right-3 w-9 h-9 bg-red-600 rounded-full flex items-center justify-center text-white shadow-md transform group-hover:scale-105 transition duration-300 cursor-pointer">
+                                <svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[9px] font-semibold text-red-600 uppercase tracking-widest block mb-0.5">${msg.category || 'MESSAGES'}</span>
+                            <h3 class="font-cinematic text-base font-bold text-blue-900 line-clamp-1 group-hover:text-red-600 transition">${msg.title.toUpperCase()}</h3>
+                            <p class="text-xs text-slate-500 mb-3">${msg.preacher}</p>
+                            <div class="flex items-center justify-between border-t border-slate-100 pt-2.5">
+                                <span class="text-[10px] text-slate-400 font-mono">${msg.duration || 'Stream'}</span>
+                                <a href="${msg.audioUrl}" download class="text-[11px] text-blue-900 hover:text-red-600 font-medium bg-slate-50 px-2 py-1 rounded border border-slate-100">Download</a>
+                            </div>
+                        </div>
+                    `;
+                    card.querySelector('.play-trigger-btn').addEventListener('click', () => {
+                        playSermonStream(msg.title, msg.preacher, msg.audioUrl);
+                    });
+                    track.appendChild(card);
+                });
+            });
+
+            // Stream 3: Homepage Recent Encounters Grid
+            onSnapshot(collection(db, "verticalAudio"), (snap) => {
+                const grid = document.getElementById('vertical-home-grid');
+                grid.innerHTML = '';
+                if(snap.empty) {
+                    grid.innerHTML = `<p class="text-xs font-mono text-slate-400 italic">No recent encounters discovered.</p>`;
+                    return;
+                }
+                snap.forEach(docSnap => {
+                    const msg = docSnap.data();
+                    const card = document.createElement('div');
+                    card.className = "bg-white border border-slate-100 rounded-md overflow-hidden group hover:border-blue-200 shadow-sm transition";
+                    card.innerHTML = `
+                        <div class="relative h-36 w-full overflow-hidden bg-slate-100">
+                            <img src="${msg.thumbnail}" class="w-full h-full object-cover" alt="Sermon Preview">
+                            <button class="play-trigger-btn absolute inset-0 m-auto w-11 h-11 bg-blue-900/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white backdrop-blur-sm transition duration-300 cursor-pointer">
+                                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                        </div>
+                        <div class="p-3.5">
+                            <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider block mb-0.5">${msg.category || 'REVIVAL'}</span>
+                            <h4 class="font-cinematic text-sm font-bold text-blue-900 line-clamp-1">${msg.title.toUpperCase()}</h4>
+                            <p class="text-xs text-slate-500">${msg.preacher}</p>
+                        </div>
+                    `;
+                    card.querySelector('.play-trigger-btn').addEventListener('click', () => {
+                        playSermonStream(msg.title, msg.preacher, msg.audioUrl);
+                    });
+                    grid.appendChild(card);
+                });
+            });
+
+            // Stream 4: Full Central Messages Repository Master Archive Database List
+            onSnapshot(collection(db, "Messages"), (snap) => {
+                cachedMasterMessages = [];
+                snap.forEach(docSnap => {
+                    cachedMasterMessages.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                renderArchiveUI();
+            });
+
+            // Stream 5: Redirections Setup Links Settings Node Routing Mapping
+            getDoc(doc(db, "platformSettings", "socials")).then(snapshot => {
+                if(snapshot.exists()) {
+                    const links = snapshot.data();
+                    if(links.facebook) document.getElementById('platform-fb-url').href = links.facebook;
+                    if(links.youtube) document.getElementById('platform-yt-url').href = links.youtube;
+                }
+            }).catch(err => console.log("Settings endpoint bypass. Using configuration fallbacks."));
+        }
+
+        // --- DYNAMIC HERO IMAGE AUTOMATED ROTATION RENDER ENGINE ---
+        function renderHeroSliderUI() {
+            clearInterval(heroIntervalTimer);
+            const anchor = document.getElementById('hero-slider-anchor');
+            anchor.innerHTML = '';
+
+            if (heroSlidesData.length === 0) {
+                // High aesthetic fallback defaults matching your exact design identity style guidelines
+                anchor.innerHTML = `
+                    <div class="absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1974" class="w-full h-full object-cover object-center transform scale-105">
+                        <div class="absolute inset-0 z-20 flex flex-col justify-end px-4 sm:px-8 lg:px-16 pb-16 lg:pb-24 max-w-4xl">
+                            <span class="font-revival text-red-500 text-xs sm:text-sm mb-2 tracking-[0.3em]">GLOBAL APOSTOLIC REVIVAL</span>
+                            <h1 class="font-cinematic text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-none mb-3">THE ALTAR OF<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-500">FIRE & POWER</span></h1>
+                            <p class="text-slate-300 text-xs sm:text-sm max-w-xl font-light mb-5">Experience an uncompromising dimension of apostolic truth. Dive deep into recent revelation recordings built to spark intense spiritual awakening across the nations.</p>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            heroSlidesData.forEach((slide, index) => {
+                const node = document.createElement('div');
+                node.className = `hero-slide-item absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0'}`;
+                node.innerHTML = `
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10"></div>
+                    <img src="${slide.image}" class="w-full h-full object-cover object-center" alt="Campaign Banner">
+                    <div class="absolute inset-0 z-20 flex flex-col justify-end px-4 sm:px-8 lg:px-16 pb-16 lg:pb-24 max-w-4xl">
+                        <span class="font-revival text-red-500 text-xs sm:text-sm mb-2 tracking-[0.3em]">${slide.subtitle || 'GLOBAL REVELATION'}</span>
+                        <h1 class="font-cinematic text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-none mb-3">${slide.title}</h1>
+                        <p class="text-slate-300 text-xs sm:text-sm max-w-xl font-light mb-5 line-clamp-2">${slide.description || ''}</p>
+                    </div>
+                `;
+                anchor.appendChild(node);
+            });
+
+            currentSlideIndex = 0;
+            const itemNodes = anchor.querySelectorAll('.hero-slide-item');
+            
+            function rotateSlide(targetIndex) {
+                itemNodes[currentSlideIndex].classList.replace('opacity-100', 'opacity-0');
+                itemNodes[currentSlideIndex].classList.replace('z-10', 'z-0');
+                
+                currentSlideIndex = (targetIndex + itemNodes.length) % itemNodes.length;
+                
+                itemNodes[currentSlideIndex].classList.replace('opacity-0', 'opacity-100');
+                itemNodes[currentSlideIndex].classList.replace('z-0', 'z-10');
+            }
+
+            document.getElementById('hero-next-trigger').onclick = () => rotateSlide(currentSlideIndex + 1);
+            document.getElementById('hero-prev-trigger').onclick = () => rotateSlide(currentSlideIndex - 1);
+
+            heroIntervalTimer = setInterval(() => rotateSlide(currentSlideIndex + 1), 3000);
+        }
+
+        // --- ARCHIVE FILTERING AND ADAPTIVE RENDER MATRIX GRID LAYOUT ---
+        function renderArchiveUI() {
+            const container = document.getElementById('archive-render-grid');
+            if(!container) return;
+            container.innerHTML = "";
+
+            let filteredDataset = cachedMasterMessages.filter(item => {
+                const matchesCategory = (activeCategoryFilter === "ALL" || item.category === activeCategoryFilter);
+                const queryText = (item.title || "").toLowerCase() + " " + (item.preacher || "").toLowerCase();
+                const matchesSearch = queryText.includes(activeSearchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if(filteredDataset.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-8 text-center text-slate-400 text-xs font-mono uppercase tracking-widest">No matching streaming files.</div>`;
+                return;
+            }
+
+            filteredDataset.forEach(msg => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50/70 border border-slate-100 p-3 rounded-lg flex items-center justify-between gap-3 group hover:border-blue-200 shadow-sm transition";
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="w-14 h-14 bg-slate-200 rounded overflow-hidden flex-shrink-0 border border-slate-100 shadow-inner">
+                            <img src="${msg.thumbnail}" alt="Cover image" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="overflow-hidden">
+                            <span class="text-[8px] font-mono text-red-600 font-bold tracking-wider block">${msg.category || 'ARCHIVE'}</span>
+                            <h4 class="font-cinematic text-sm font-bold text-blue-900 group-hover:text-red-600 transition truncate max-w-[150px] sm:max-w-[180px]">${msg.title.toUpperCase()}</h4>
+                            <p class="text-[11px] text-slate-500 truncate max-w-[150px]">${msg.preacher}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1 flex-shrink-0">
+                        <button class="play-trigger-btn w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-blue-900 hover:bg-blue-900 hover:text-white transition shadow-sm cursor-pointer">
+                            <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <a href="${msg.audioUrl}" download class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:text-blue-900 transition shadow-sm">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        </a>
+                    </div>
+                `;
+                card.querySelector('.play-trigger-btn').addEventListener('click', () => {
+                    playSermonStream(msg.title, msg.preacher, msg.audioUrl);
+                });
+                container.appendChild(card);
+            });
+        }
+
+        // Bind layout controls filters parameters hooks inputs
+        document.getElementById('archive-search').addEventListener('input', (e) => {
+            activeSearchQuery = e.target.value.toLowerCase();
+            renderArchiveUI();
+        });
+
+        document.querySelectorAll('#category-filter-bar .cat-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('#category-filter-bar .cat-btn').forEach(b => {
+                    b.classList.replace('bg-blue-900', 'bg-slate-50');
+                    b.classList.replace('text-white', 'text-slate-600');
+                });
+                e.target.classList.replace('bg-slate-50', 'bg-blue-900');
+                e.target.classList.replace('text-slate-600', 'text-white');
+                activeCategoryFilter = e.target.getAttribute('data-cat');
+                renderArchiveUI();
+            });
+        });
+
+        // --- MEDIA AUDIO PERSISTENT HARDWARE BAR ENGINE DISPATCH CONTROL ---
+        function playSermonStream(title, preacher, audioUrl) {
+            document.getElementById('player-title').innerText = title.toUpperCase();
+            document.getElementById('player-preacher').innerText = preacher;
+            if (audioNode.src !== audioUrl) {
+                audioNode.src = audioUrl;
+                audioNode.load();
+            }
+            playerContainer.classList.replace('translate-y-full', 'translate-y-0');
+            audioNode.play().then(() => updatePlaybackUI(true)).catch(() => {});
+        }
+
+        function updatePlaybackUI(isPlaying) {
+            if(isPlaying) {
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+        }
+
+        function bindAudioControlEvents() {
+            document.getElementById('player-play-btn').onclick = () => {
+                if (audioNode.paused) { audioNode.play(); updatePlaybackUI(true); } 
+                else { audioNode.pause(); updatePlaybackUI(false); }
+            };
+
+            audioNode.addEventListener('timeupdate', () => {
+                if (!audioNode.duration) return;
+                const percentage = (audioNode.currentTime / audioNode.duration) * 100;
+                progressBar.style.width = `${percentage}%`;
+                
+                let curM = Math.floor(audioNode.currentTime / 60), curS = Math.floor(audioNode.currentTime % 60);
+                let durM = Math.floor(audioNode.duration / 60), durS = Math.floor(audioNode.duration % 60);
+                
+                currentTimeText.innerText = curM + ":" + (curS < 10 ? "0" + curS : curS);
+                totalTimeText.innerText = durM + ":" + (durS < 10 ? "0" + durS : durS);
+            });
+
+            document.getElementById('progress-bar-container').onclick = (event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                audioNode.currentTime = ((event.clientX - rect.left) / rect.width) * audioNode.duration;
+            };
+
+            document.getElementById('player-rewind-btn').onclick = () => audioNode.currentTime -= 10;
+            document.getElementById('player-forward-btn').onclick = () => audioNode.currentTime += 30;
+            document.getElementById('player-volume-slider').oninput = (e) => audioNode.volume = e.target.value;
+            document.getElementById('player-close-trigger').onclick = () => {
+                playerContainer.classList.replace('translate-y-0', 'translate-y-full');
+                audioNode.pause();
+            };
+            audioNode.onended = () => { updatePlaybackUI(false); progressBar.style.width = '0%'; };
+        }
+    </script>
+</body>
+<script>
+
+window.addEventListener('load', () => {
+
+const preloader =
+document.getElementById('preloader')
+
+/*
+4s plane
+micro text flash
+instant open
+*/
+
+setTimeout(() => {
+
+preloader.classList.add('hide')
+
+setTimeout(() => {
+
+preloader.remove()
+
+},400)
+
+},4200)
+
+})
+
+</script>
+</html>
